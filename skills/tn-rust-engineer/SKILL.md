@@ -18,7 +18,6 @@ This skill orchestrates Rust development in the telcoin-network codebase by spaw
 ```
 Phase 1: tn-task-analyzer      → understand the task; emit domains: [...]
 Phase 2: tn-impl-planner       → plan the implementation (loads domain skills)
-Phase 2.5: task-decomposer     → optimize for parallelism (if 2+ coding tasks)
 Phase 3: tn-rust-engineer      → write code (parallel where possible; loads domain skills)
 Phase 3.5: tn-domain-reviewer  → domain-invariant gate (loads domain skills)
   └─ On CHANGES_REQUESTED: re-enter Phase 3 with reviewer findings (max 2 iterations)
@@ -73,30 +72,20 @@ Wait for the implementation plan: affected crates in dependency order, type plac
 
 **If the plan surfaces risks or open questions**, present them to the user before proceeding.
 
-### Phase 2.5: Task Decomposition (conditional)
-
-If the implementation plan has **2 or more coding tasks**, spawn `task-decomposer` agent with:
-- The full Phase 2 implementation plan
-- Instructions to assign `tn-rust-engineer` as the agent type for coding tasks
-
-Wait for the decomposition: parallel/sequential task breakdown with agent assignments.
-
-If the plan has only 1 coding task, skip this phase.
-
 ### Phase 3: Code Writing
 
-Spawn `tn-rust-engineer` agent(s) based on the decomposition:
+Spawn `tn-rust-engineer` agent(s) directly from the Phase 2 implementation plan. The orchestrator decides the shape:
 - **Single task**: spawn 1 agent with the implementation plan and target files
-- **Multiple independent tasks**: spawn agents in parallel, one per task
-- **Sequential tasks**: spawn agents in waves, waiting for each wave to complete
+- **Multiple independent tasks** (disjoint files, no ordering dependency): spawn agents in parallel, one per task
+- **Sequential tasks** (later tasks need earlier ones to land first): spawn agents in waves in dependency order, waiting for each wave to complete
 
 Each agent receives:
-- Its specific task from the decomposition (or the full plan if single task)
+- Its specific task from the implementation plan (or the full plan if single task)
 - The list of files to modify
 - Any constraints from Phase 2
 - **`domains: [...]`** — the engineer loads these `tn-domain-*` skills before writing code
 
-If a decomposed task touches a subset of the overall `domains:`, narrow the parameter for that task's spawn. The orchestrator owns the per-task domain scoping.
+If a task touches a subset of the overall `domains:`, narrow the parameter for that task's spawn. The orchestrator owns the per-task domain scoping.
 
 ### Phase 3.5: Domain Review
 

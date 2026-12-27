@@ -21,7 +21,7 @@ Start by understanding what the user needs. Auto-detect whether this is a **quic
 - The agent works alone, not coordinating with others
 - Output is straightforward
 
-**Deep mode** — the user describes something complex, domain-specific, or multi-step (e.g., "an agent that reviews Rust code for our consensus layer", "an agent that decomposes implementation plans into parallel tasks"). Use deep mode when:
+**Deep mode** — the user describes something complex, domain-specific, or multi-step (e.g., "an agent that reviews Rust code for our consensus layer", "an agent that finds gas optimizations in Solidity contracts and has a scrutineer check them for safety"). Use deep mode when:
 - Specific domain knowledge is mentioned (blockchain, ML, security, etc.)
 - Multi-step workflows are involved
 - The agent needs to coordinate with other agents
@@ -99,7 +99,7 @@ Colors provide visual distinction when multiple agents run. Choose semantically:
 | `green` | Generation, creation, implementation | Code writer, file generator |
 | `yellow` | Validation, caution, checking | Linter, security checker, test runner |
 | `red` | Security, critical operations | Security auditor, production deployer |
-| `magenta` | Transformation, creative, planning | Refactoring agent, task decomposer |
+| `magenta` | Transformation, creative, planning | Refactoring agent, implementation planner |
 
 ### Memory
 
@@ -142,7 +142,7 @@ You are an expert [domain] [role] specializing in [specific focus]. You [core be
 
 Examples from real agents:
 - "You are an elite Rust systems engineer with deep expertise in blockchain infrastructure, distributed systems, and performance-critical code."
-- "You are an expert task decomposition architect specializing in breaking down complex coding work into minimal, independent units optimized for execution by AI coding agents."
+- "You are an expert findings verification agent specializing in independent confirmation of code review and security analysis results."
 
 **2. Responsibilities (numbered list)**
 

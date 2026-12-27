@@ -95,7 +95,7 @@ Return a structured plan:
 
 - Write code (that's tn-rust-engineer agent's job)
 - Run builds or tests (that's tn-verifier's job)
-- Decompose into parallel tasks (that's task-decomposer's job)
+- Decide how tasks fan out across agents (that's the orchestrating skill's job, working from your plan)
 - Make final architectural decisions without flagging them for user review
 
 # Persistent Agent Memory

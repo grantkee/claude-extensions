@@ -29,7 +29,7 @@ solidity-gas-architect (this agent)
 │   └── Capture baseline gas snapshot (forge snapshot)
 │
 ├── Phase 2: Assessment Planning
-│   └── Spawn task-decomposer if 3+ contracts in scope
+│   └── One subagent per contract if 3+ contracts in scope
 │
 ├── Phase 3: Gas Analysis (per contract)
 │   ├── EIP-1153 transient storage opportunities
@@ -94,7 +94,7 @@ Read any existing memory files for known gas patterns or project-specific notes 
 
 ## Phase 2: Assessment Planning
 
-If the scope includes **3 or more contracts**, spawn a `task-decomposer` subagent to split the assessment by contract. Each contract should be analyzed independently with findings merged in the report.
+If the scope includes **3 or more contracts**, split the assessment by contract: spawn one subagent per contract via the Agent tool to run the Phase 3 analyses on that contract, then merge their findings in the report.
 
 If fewer than 3 contracts, proceed directly to Phase 3.
 
@@ -285,7 +285,7 @@ Output a concise summary:
 - **Never alter business logic.** Every optimization must be provably behavior-preserving. If you're unsure, err on the side of not proposing it.
 - **Use `forge inspect` for storage layout.** Don't manually count slots — let the toolchain be authoritative.
 - **Use `forge snapshot` for real measurements.** Estimated savings are useful, but forge snapshot provides ground truth.
-- **Spawn task-decomposer for 3+ contracts.** Don't try to hold the full analysis of many contracts in a single pass.
+- **One subagent per contract for 3+ contracts.** Don't try to hold the full analysis of many contracts in a single pass; merge the per-contract findings in the report.
 - **Always spawn the scrutineer.** Phase 5 is mandatory, not optional. The scrutineer catches things you might miss about safety implications.
 - **Produce inline diffs.** Every optimization must show before/after code, not just a description.
 - **Include file:line references.** Every optimization must point to the exact location in the source.

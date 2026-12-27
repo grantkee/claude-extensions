@@ -1,6 +1,6 @@
 # Claude Skills
 
-Consolidated Claude Code skills (24) and agents (41) synced across devices.
+Consolidated Claude Code skills (34) and agents (50) synced across devices.
 
 ## Setup
 
@@ -112,7 +112,6 @@ Agents are autonomous workers spawned by the orchestration system. They run in i
 
 ### Orchestration
 
-- `task-decomposer`: Breaks an implementation plan into focused, parallelizable units of work. Spawned after a plan is designed but before execution begins.
 - `tn-debug-orchestrator`: Triages error output, stack traces, and test failures, then routes them to the right diagnostic skill.
 - `findings-verifier`: Composable verification pipeline for code review and security findings. Shared backend for tn-review, tn-security-eval, and tn-pr-reviewer.
 - `tn-pr-reviewer`: Standalone PR review orchestrator. Combined code review + security evaluation for any PR checkout.
@@ -178,8 +177,8 @@ These agents form the `/nemesis-scan` pipeline. Spawned by `nemesis-orchestrator
 
 ```
 claude-extensions-personal/
-├── skills/          # 24 synced skills
-├── agents/          # 41 synced agents
+├── skills/          # 34 synced skills
+├── agents/          # 50 synced agents
 ├── Makefile         # sync tooling
 ├── CLAUDE.md        # workflow orchestration rules
 ├── settings.json    # user settings installed to every config dir

@@ -7,7 +7,6 @@ Orchestrator skill for Rust development in the telcoin-network repo. Drives a 5-
 ```
 Phase 1: tn-task-analyzer      → understand the task
 Phase 2: tn-impl-planner       → plan the implementation
-Phase 2.5: task-decomposer     → optimize for parallelism (conditional)
 Phase 3: tn-rust-engineer      → write code (parallel where possible)
 Phase 4: tn-verifier           → verify correctness
   └─ On failure: tn-debugger   → diagnose, then retry Phase 3
@@ -28,15 +27,9 @@ Final: review-agent            → final validation
 **Produces:** affected crates in dependency order, type placement, channel strategy, implementation steps, constraints.
 **Role:** Turns analysis into a concrete implementation plan. If the plan surfaces risks or open questions, they are presented to the user before proceeding.
 
-### Phase 2.5 — `task-decomposer` (conditional)
-
-**Receives:** full Phase 2 implementation plan.
-**Produces:** parallel/sequential task breakdown with agent assignments (`tn-rust-engineer` for coding tasks).
-**Role:** Splits multi-task plans into waves that can run in parallel. Skipped when the plan has only 1 coding task.
-
 ### Phase 3 — `tn-rust-engineer` (agent)
 
-**Receives:** specific task from decomposition (or full plan if single task), files to modify, constraints from Phase 2.
+**Receives:** specific task from the Phase 2 plan (or full plan if single task), files to modify, constraints from Phase 2.
 **Produces:** production Rust code following codebase conventions.
 **Role:** Writes the actual code. Spawned as a single agent for simple tasks, or multiple agents in parallel/sequential waves for complex plans.
 
