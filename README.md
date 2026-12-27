@@ -11,27 +11,34 @@ cd claude-skills
 
 ## Usage
 
-### Import skills from local machine into the repo
+The repo is the source of truth for every Claude Code config dir on the machine, one per account.
+`CONFIG_DIRS` in the Makefile lists them: `~/.claude`, `~/.claud`, and `~/.claud3`.
+Override it to target a subset: `make install CONFIG_DIRS=~/.claude`.
+
+### Import from the first config dir into the repo
 
 ```bash
 make import              # additive — keeps extras in repo
-make import-clean        # mirror — repo matches local exactly
+make import-clean        # mirror — repo matches the config dir exactly
 make import-skill SKILL=review   # single skill
 ```
 
-### Install skills from the repo to local machine
+### Install from the repo to every config dir
 
 ```bash
-make install             # additive — keeps extras locally
-make clean-install       # mirror — local matches repo exactly (prompts first)
+make install             # skills additive, agents mirrored, CLAUDE.md and settings.json overwritten
+make clean-install       # mirror — also deletes skills not in the repo (prompts first)
 make install-skill SKILL=review  # single skill
 ```
+
+Agents are mirrored on every install, so deleting an agent from the repo removes it from each account.
+`skills/synced/` and `skills/.trash/` in a config dir belong to the harness and are never copied or deleted.
 
 ### Inspect
 
 ```bash
-make list    # show skills in both locations
-make diff    # dry-run of what import would change
+make list    # skills and agents in the repo and in every config dir
+make diff    # drift between the repo and every config dir; exits non-zero if any
 make help    # all available targets
 ```
 
@@ -177,6 +184,7 @@ claude-extensions-personal/
 ├── .claude/         # Claude Code config & project context
 ├── Makefile         # sync tooling
 ├── CLAUDE.md        # workflow orchestration rules
+├── settings.json    # user settings installed to every config dir
 ├── LICENSE          # MIT
 └── README.md
 ```
