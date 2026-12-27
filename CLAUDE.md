@@ -12,8 +12,7 @@
 - Never use fable agent tokens for basic subagent tasks like file searching
 #### 2a. Scope, don't count (no fixed concurrency cap)
 - There is NO maximum number of concurrent subagents. Fan-out width follows from how independent the work is.
-- What IS capped is each agent's context. One narrow deliverable, an explicit list of paths it may read, and an instruction to hand back rather than explore past them.
-- Budget each agent well under ~250k tokens. An agent trending past that was scoped wrong: it checkpoints, hands back what it has, and the orchestrator respawns a fresh agent for the remainder. Never let one agent balloon to 300k+.
+- Scope each agent narrowly: one deliverable, an explicit list of paths it may read, and an instruction to hand back rather than explore past them.
 - Every agent returns a summary, not file dumps.
 #### 2b. Checkpoint to disk so any session survives a rate limit
 - Every subagent prompt names a checkpoint file (prefer the worktree's own `tasks/` path) and requires a `status:` header plus a list of completed sections, rewritten after EACH section — not once at the end.
