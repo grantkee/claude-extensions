@@ -112,7 +112,6 @@ Agents are autonomous workers spawned by the orchestration system. They run in i
 
 ### Orchestration
 
-- `project-context`: Analyzes repo architecture and writes a shared context file that downstream agents reference. Spawned at the start of every planning session.
 - `task-decomposer`: Breaks an implementation plan into focused, parallelizable units of work. Spawned after a plan is designed but before execution begins.
 - `tn-debug-orchestrator`: Triages error output, stack traces, and test failures, then routes them to the right diagnostic skill.
 - `findings-verifier`: Composable verification pipeline for code review and security findings. Shared backend for tn-review, tn-security-eval, and tn-pr-reviewer.
@@ -181,7 +180,6 @@ These agents form the `/nemesis-scan` pipeline. Spawned by `nemesis-orchestrator
 claude-extensions-personal/
 ├── skills/          # 24 synced skills
 ├── agents/          # 41 synced agents
-├── .claude/         # Claude Code config & project context
 ├── Makefile         # sync tooling
 ├── CLAUDE.md        # workflow orchestration rules
 ├── settings.json    # user settings installed to every config dir
