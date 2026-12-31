@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>{{Topic}} PR review report</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#e9f1f8);--sky:light-dark(#4fb3e8,#12446a);--soft:light-dark(#e6f4fc,#11253b);--line:light-dark(#b9d6e6,#2a455f);--hot:#ff7a1a;--link:light-dark(#0a5480,#8fd2f7)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.band>*{max-width:1240px;margin-inline:auto}
+.sky{background:var(--sky)}.soft{background:var(--soft)}
+h1,h2,h3{font-weight:600;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(30px,5vw,46px);max-width:22ch}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px}
+.head,.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px);align-items:start}
+.sky a{color:inherit}.note{font-size:14px}
+p,li{max-width:78ch}p{margin:0 0 1em}ul,ol{padding-left:1.3em;margin:0 0 1em}li{margin-bottom:.45em}
+a{color:var(--link)}a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.board{background:var(--bg);padding:clamp(14px,2vw,24px)}
+.row+.row{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.row p{margin:0 0 8px;font-size:15px}.row b{font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.board .chips a{min-width:46px;padding:7px 6px;text-align:center;font-size:14px;font-weight:600;text-decoration:none;background:var(--soft);color:var(--ink)}
+.board .go a{background:var(--hot);color:#10223a}.chips a:hover{text-decoration:underline}
+nav{border-bottom:1px solid var(--line);background:var(--bg)}
+nav div{display:flex;gap:22px;overflow-x:auto;padding:0 max(5vw,16px)}nav a{flex:none;padding:13px 0;font-size:15px;font-weight:600;text-decoration:none}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:2}}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;padding:8px 14px 8px 0;border-bottom:2px solid var(--ink)}
+td{vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line)}td:first-child{font-weight:600}
+code{font-size:.9em;overflow-wrap:anywhere}
+.High{background:var(--hot);color:#10223a;padding:2px 8px;font-weight:600}
+@media(max-width:860px){.head,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}thead{display:none}tr{display:block;padding-block:10px;border-bottom:1px solid var(--line)}td{display:block;border:0;padding:3px 0}td[data-l]::before{content:attr(data-l) ": ";font-weight:600}td:empty{display:none}}
+</style></head><body>
+<!-- Repeat the example rows. Delete a section, and its link in the nav, if it has nothing to say. Give every td the data-l label of its column: phones show it. -->
+<header class="band sky"><div class="head"><div>
+<p class="note"><b>Draft engineering review.</b> Not legal, compliance or audit sign-off. A person must review it before anyone relies on it.</p>
+<h1>{{N of M PRs are approved. K fixes are ready to review.}}</h1>
+<p>{{One sentence: which PRs, tested against <code>main</code> at which commit.}}</p>
+<p><b>What maintainers need to do</b></p>
+<ol><li>{{The most urgent action, linked to its section}}</li></ol>
+<p class="note">As of {{date, time and zone}}. {{What was merged or deployed, or "Nothing was merged or deployed."}} Written with Claude Code for {{user}}.</p>
+</div><div class="board">
+<div class="row"><p><b>{{n}} approved</b><br>Need a code-owner review</p><div class="chips go"><a href="{{PR url}}">{{number}}</a></div></div>
+<div class="row"><p><b>{{n}} waiting for a fix PR</b><br>Merge the fix into the parent first</p><div class="chips"><a href="{{PR url}}">{{number}}</a></div></div>
+<div class="row"><p><b>{{n}} on hold</b><br>Need a decision, rework or another PR first</p><div class="chips"><a href="{{PR url}}">{{number}}</a></div></div>
+</div></div></header>
+<nav aria-label="Sections"><div><a href="#decisions">Decisions</a><a href="#approved">Approved</a><a href="#fixes">Fix PRs</a><a href="#hold">On hold</a><a href="#order">Merge order</a><a href="#deploy">Before deploy</a><a href="#other">Other bugs</a><a href="#limits">Not tested</a></div></nav>
+
+<section class="band" id="decisions"><h2>Decisions</h2>
+<p>{{Who decided, and when.}} These don't replace code-owner review.</p>
+<table><thead><tr><th>PR</th><th>Decision</th><th>Why, and what was rejected</th><th>Cost accepted</th><th>Built in</th><th>Still open</th></tr></thead><tbody>
+<tr><td data-l="PR"><a href="{{PR url}}">{{#number}}</a></td><td data-l="Decision">{{decision}} <a href="{{comment url}}">Read the comment</a></td><td data-l="Why">{{reason; rejected option and why}}</td><td data-l="Cost">{{cost}}</td><td data-l="Built in">{{fix PR or "Not built"}}</td><td data-l="Still open">{{question and who can answer it}}</td></tr>
+</tbody></table></section>
+
+<section class="band soft" id="approved"><h2>Approved PRs</h2>
+<p>Approved at the commit shown. <b>Code-owner review is still required.</b> An approval doesn't accept the AI decisions a PR lists.</p>
+<table><thead><tr><th>PR</th><th>What it does</th><th>Commit</th><th>Before merging, deploying or enabling</th></tr></thead><tbody>
+<tr><td data-l="PR"><a href="{{PR url}}">{{#number}}</a></td><td data-l="What it does">{{one line}}</td><td data-l="Commit"><a href="{{review url}}"><code>{{sha8}}</code></a></td><td data-l="Before">{{condition}}</td></tr>
+</tbody></table></section>
+
+<section class="band" id="fixes"><h2>Fix PRs to review</h2>
+<p>Each has tests that fail without the fix, and a second agent checked it. {{Whether a person has reviewed any.}}</p>
+<table><thead><tr><th>Fix</th><th>Base</th><th>Merge</th><th>Problem</th><th>What changes</th><th>Severity</th><th>Commit</th></tr></thead><tbody>
+<tr><td data-l="Fix"><a href="{{PR url}}">{{#number}}</a></td><td data-l="Base">{{parent or main}}</td><td data-l="Merge">{{before or after the parent}}</td><td data-l="Problem">{{problem}}</td><td data-l="What changes">{{change}}</td><td data-l="Severity"><span class="High">{{High}}</span></td><td data-l="Commit"><code>{{sha8}}</code></td></tr>
+</tbody></table></section>
+
+<section class="band soft" id="hold"><h2>PRs on hold, and what each one needs</h2>
+<table><thead><tr><th>PR</th><th>Waiting for</th><th>What to do</th></tr></thead><tbody>
+<tr><td data-l="PR"><a href="{{PR url}}">{{#number}}</a></td><td data-l="Waiting for">{{fix, decision or PR}}</td><td data-l="What to do">{{action and who}}</td></tr>
+</tbody></table></section>
+
+<section class="band" id="order"><h2>Suggested merge order</h2>
+<p>{{What was merged together and tested, and what was not.}}</p>
+<ol><li>{{PR, and why it comes here}}</li></ol></section>
+
+<section class="band soft" id="deploy"><h2>Check before deploying</h2>
+<p>These need someone with production access. The review didn't read production data, settings or secrets.</p>
+<ul><li>{{PR: what to check, grant or set, and what happens if it is wrong}}</li></ul></section>
+
+<section class="band" id="other"><h2>Other bugs</h2>
+<div class="cols"><div><h3>Already on main</h3><ul><li>{{Bug, severity, ticket and PR, or "no ticket"}}</li></ul></div>
+<div><h3>Already covered, or not confirmed</h3><ul><li>{{Finding, and the work that covers it or why it wasn't confirmed}}</li></ul></div></div></section>
+
+<section class="band soft" id="limits"><h2>What wasn't tested</h2>
+<ul><li>{{What was only read or tested with fakes}}</li><li>{{Automated scans that didn't finish: not scanned, neither a pass nor a finding}}</li></ul></section>
+</body></html>

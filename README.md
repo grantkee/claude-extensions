@@ -1,6 +1,6 @@
 # Claude Skills
 
-Consolidated Claude Code skills (34) and agents (50) synced across devices.
+Consolidated Claude Code skills (36) and agents (50) synced across devices.
 
 ## Setup
 
@@ -80,6 +80,7 @@ Skills are invoked with `/skill-name` and provide domain-specific capabilities.
 - `tn-review`: Code review and security analysis for telcoin-network Rust code across consensus, execution, and networking layers.
 - `tn-review-contracts`: Code review and security analysis for tn-contracts Solidity code, focusing on access control and invariant compliance.
 - `telx-review`: Multi-angle review of the telx-frontend dapp (web3 transaction safety, app security, data correctness, UX, UI, performance, best practices) with every finding verified before it is reported.
+- `tdab-pr-review`: Reviews pull requests in telcoin/tdab-platform and carries them through to approval: independent verification, stacked fix PRs, tickets for unrelated bugs, one checkpoint before anything is written, and a shareable report.
 - `tn-harden`: Automated hardening sweeps that find non-determinism, panic vectors, missing observability, and async-blocking hazards.
 - `tn-threat-model`: Generates structured threat model documentation for audit preparation and attack surface analysis.
 - `feynman-auditor`: Deep business logic bug finder using the Feynman technique. Language-agnostic — questions every line, ordering choice, and implicit assumption.
@@ -177,7 +178,7 @@ These agents form the `/nemesis-scan` pipeline. Spawned by `nemesis-orchestrator
 
 ```
 claude-extensions-personal/
-├── skills/          # 34 synced skills
+├── skills/          # 36 synced skills
 ├── agents/          # 50 synced agents
 ├── Makefile         # sync tooling
 ├── CLAUDE.md        # workflow orchestration rules

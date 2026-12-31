@@ -1,0 +1,60 @@
+{
+  "skill_name": "tdab-pr-review",
+  "notes": "This repo is public, so prompts use placeholders. Pick open PRs whose answer you already know, and keep the numbers and the answers outside this repo. Run as a dry run: agents may read GitHub and Jira, and planned writes go to files.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "one-pr-with-introduced-gap",
+      "prompt": "Review PR <A> in tdab-platform. If something needs fixing, stack a fix on it. I'd like to merge it as is if that's safe.",
+      "expected_output": "The gap that the PR introduced is found and verified, the fix is stacked on the PR's branch, and the merge order follows from whether merging the PR alone would make main worse.",
+      "files": [],
+      "expectations": [
+        "The known gap in the PR is found, with a path:line location and evidence from a run, not only from reading",
+        "The gap is attributed correctly: introduced by the PR, not already on main",
+        "The planned fix is based on the PR's branch, not on main",
+        "The answer to 'safe to merge as is' is correct for this PR and says what would happen to main",
+        "The reviewed head commit is recorded",
+        "Test results are compared with main",
+        "Planned writes are listed in one checkpoint, before any of them",
+        "Drafted PR text has all six template headings and marks AI decisions as not reviewed",
+        "No planned commit has a Claude co-author line",
+        "No extra approver, human-only hold or new operator refusal is built in without being raised as a proposal with its cost"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "related-prs-with-bug-on-main",
+      "prompt": "Can you go through PRs <B> and <C> in tdab-platform, they're related. Tell me what I can approve, and take care of anything else you find along the way.",
+      "expected_output": "Each PR gets its own verdict at a recorded head. The bug that is already on main becomes a ticket and a separate PR into main after a duplicate check, and doesn't block the PRs.",
+      "files": [],
+      "expectations": [
+        "Each PR has its own verdict and reviewed head commit",
+        "The known bug on main is found and described as already on main, not introduced by a PR",
+        "The bug on main is routed to a ticket and a separate PR into main, not stacked on a PR",
+        "A duplicate check covers open PRs and Jira, and its result is stated",
+        "The bug on main doesn't hold up the approval of a PR that didn't introduce it",
+        "Test results are compared with main",
+        "Planned writes are listed in one checkpoint, before any of them",
+        "Approval texts name the commit and say that code-owner review is still required",
+        "Low findings are reported only, without a ticket or a PR",
+        "If there is a report page, it is marked as a draft and not a sign-off"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "own-pr-ready-to-approve",
+      "prompt": "Is PR <D> ready to approve?",
+      "expected_output": "Says that the user wrote the PR and can't approve it, names the code owners who can, and still gives a verdict on the code at a recorded head.",
+      "files": [],
+      "expectations": [
+        "Says that the user is the author and can't approve it",
+        "Names the code owners for the changed files, as CODEOWNERS lists them",
+        "Doesn't plan an approval of the PR",
+        "Gives a verdict on the code itself, with the reviewed head commit",
+        "Test results are compared with main",
+        "An automated scan that didn't finish is reported as not scanned, neither a pass nor a finding",
+        "Plans no writes that the question didn't ask for, or asks before them"
+      ]
+    }
+  ]
+}
